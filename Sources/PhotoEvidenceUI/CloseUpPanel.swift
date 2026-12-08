@@ -9,6 +9,7 @@ import PhotoEvidenceEngine
     private let currentFrameID: URL?
     private let renderSources: [URL: CloseUpRenderSource]
     private let afPoints: [URL: CloseUpAFPointAvailability]
+    private let evidence: [URL: CloseUpFrameEvidence]
     private let model: CloseUpModel
     private let renderer: any CloseUpRendering
     private let onActivate: ((CloseUpFrame) -> Void)?
@@ -18,9 +19,11 @@ import PhotoEvidenceEngine
     public init(frames: [CloseUpFrame], currentFrameID: URL? = nil, model: CloseUpModel,
                 renderer: any CloseUpRendering, renderSources: [URL: CloseUpRenderSource] = [:],
                 afPoints: [URL: CloseUpAFPointAvailability] = [:],
+                evidence: [URL: CloseUpFrameEvidence] = [:],
                 onActivate: ((CloseUpFrame) -> Void)? = nil,
                 onUseAFPoint: ((CloseUpFrame) -> Void)? = nil, onClose: @escaping () -> Void) {
         self.afPoints = afPoints
+        self.evidence = evidence
         self.renderSources = renderSources
         self.frames = frames
         self.currentFrameID = currentFrameID
@@ -57,6 +60,7 @@ import PhotoEvidenceEngine
                                 mode: model.mode, renderSource: renderSources[frame.id] ?? .unspecified, renderer: renderer,
                                 onPin: { model.pin(frame) }, onUnpin: model.unpin,
                                 afPoint: afPoints[frame.id],
+                                evidence: evidence[frame.id],
                                 usesAFPoint: Binding(get: { model.usesAFPoint }, set: { enabled in
                                     model.usesAFPoint = enabled
                                     if enabled { onUseAFPoint?(frame) }
@@ -143,6 +147,7 @@ private struct CloseUpCard: View {
     let onPin: () -> Void
     let onUnpin: () -> Void
     let afPoint: CloseUpAFPointAvailability?
+    let evidence: CloseUpFrameEvidence?
     @Binding var usesAFPoint: Bool
     let onResetRegion: () -> Void
     let onResetView: () -> Void
@@ -163,9 +168,11 @@ private struct CloseUpCard: View {
                 if isReference { Text("Reference").foregroundStyle(.blue).fontWeight(.semibold) }
                 if isCurrent { Text("Current").fontWeight(.semibold) }
                 if !isReference && !isCurrent { Text("Selected").foregroundStyle(.secondary) }
+                if let evidence { CloseUpEvidenceBadge(evidence: evidence) }
                 Spacer()
             }.font(.caption)
             Text(frame.name).font(.caption.weight(.semibold)).lineLimit(1).help(frame.name)
+            if let evidence { CloseUpEvidenceBlock(evidence: evidence) }
             HStack {
                 if isReference { Button("Unpin reference", action: onUnpin) }
                 else { Button(hasReference ? "Replace reference" : "Pin reference", action: onPin) }

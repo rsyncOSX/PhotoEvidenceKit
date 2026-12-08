@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add an optional host evidence slot to Close-up cards: `CloseUpFrameEvidence`
+  (badge, measurement lines with available/missing/loading/failed/stale/withheld
+  states, provenance and explanation) passed through `CloseUpPanel(evidence:)`.
+  The default is empty, so existing hosts are unchanged.
 - Add per-frame render-source/settings revisions and result-identity validation.
 - Map canonical saved regions through developed crop/straightening transforms.
 - Refresh pinned-reference metadata without adding it to host selection.

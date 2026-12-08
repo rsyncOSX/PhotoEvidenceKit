@@ -114,3 +114,14 @@ can preserve the host-owned model and pin. App relaunch creates a new model and
 restores regions through the store. Navigation does not require retaining decoded
 images. Provider cancellation is advisory; card generation checks prevent a late
 result from replacing the currently requested evidence.
+
+## Host evidence
+
+`CloseUpPanel(evidence:)` takes an optional `[URL: CloseUpFrameEvidence]` keyed by
+frame ID. Each card then shows a badge beside Current/Reference, a few one-line
+`CloseUpEvidenceLine` rows, one provenance line and optional explanation lines.
+The host computes every value, decides comparability and writes every string;
+the package only formats and displays. A row that is missing, loading, failed,
+stale or withheld shows its reason and a symbol instead of the value. Put source
+and region details in `help` to keep the card short. The default is empty, which
+shows nothing.
