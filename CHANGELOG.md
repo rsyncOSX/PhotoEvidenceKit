@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Put the crop first on Close-up cards, edge to edge, with the overview as an inset.
+  Scoring and region controls fold away and remember their state; reference, show-image
+  and reset-view actions move to a menu; scale and linking move to the panel header.
+- Add an optional `CloseUpFrameEvidence.summary` shown while scoring is folded.
 - Add an optional host evidence slot to Close-up cards: `CloseUpFrameEvidence`
   (badge, measurement lines with available/missing/loading/failed/stale/withheld
   states, provenance and explanation) passed through `CloseUpPanel(evidence:)`.

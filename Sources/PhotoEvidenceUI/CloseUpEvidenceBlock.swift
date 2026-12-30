@@ -30,7 +30,7 @@ struct CloseUpEvidenceBlock: View {
     let evidence: CloseUpFrameEvidence
 
     var body: some View {
-        if !evidence.lines.isEmpty || evidence.provenance != nil || !evidence.explanation.isEmpty {
+        if evidence.hasDetails {
             VStack(alignment: .leading, spacing: 3) {
                 ForEach(evidence.lines) { line in
                     HStack(spacing: 4) {
@@ -71,8 +71,6 @@ struct CloseUpEvidenceBlock: View {
                 }
             }
             .font(.caption2)
-            .padding(6)
-            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 6))
         }
     }
 }

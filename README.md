@@ -62,7 +62,8 @@ import PhotoEvidenceUI
 }
 ```
 
-The panel has a 304-point width and a 280 × 210-point crop viewport. Embed it on
+The panel has a 304-point width and a 304 × 203-point crop viewport at the top of
+each card. Scoring and region controls fold away and stay as the photographer left them. Embed it on
 either side of the host workspace. The library does not choose its position.
 For selectable render pipelines, pass `renderSources: [URL: CloseUpRenderSource]`
 to the panel. Changing a descriptor rerenders its card without changing the frame's

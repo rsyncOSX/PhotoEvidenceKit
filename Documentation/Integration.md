@@ -32,8 +32,8 @@ Implement `CloseUpRendering` with an async, Sendable service. Capture the reques
 source revision, acquire access, check source identity/fingerprint before and after
 loading, then run `CloseUpRasterizer.render` off the UI actor. Supply the actual
 source label. The returned crop and overview are independent raster buffers, not
-slices that retain an entire decoded source. Default artifacts are capped at
-1120 pixels per longest edge (280 points × maximum display scale 4); custom request
+slices that retain an entire decoded source. The panel's artifacts are capped at
+1216 pixels per longest edge (304 points × maximum display scale 4); custom request
 sizes require a separate caller budget. Decoder/source cache limits remain host-owned.
 
 Fit region varies magnification. Source pixels uses zoom as points per source
@@ -80,7 +80,7 @@ and offset around each chosen region; offsets are region-relative, not global
 image coordinates. Linking uses the current frame's viewport as an initial anchor,
 then applies inspection changes to the working set and reference. New candidates
 inherit the shared viewport. Unlink keeps each view where it is. Reset view resets
-one view, or all linked views; Reset views resets the working set. Reset region
+one view, or all linked views; Reset all views resets the working set. Reset region
 changes and saves only the selected frame's manual region.
 
 Linked movement is a viewing convenience, not optical registration or subject

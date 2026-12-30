@@ -30,4 +30,16 @@ struct CloseUpEvidenceTests {
     @Test func availableStateHasNoSymbol() {
         #expect(CloseUpEvidenceState.available.symbolName == nil)
     }
+
+    @Test func collapsedSummaryPrefersHostText() {
+        let line = CloseUpEvidenceLine(title: "Sharpness", value: "85%", detail: "outline")
+        #expect(CloseUpFrameEvidence(lines: [line], summary: "85% · #2 of 3").collapsedSummary == "85% · #2 of 3")
+        #expect(CloseUpFrameEvidence(lines: [line]).collapsedSummary == "85% · outline")
+        #expect(CloseUpFrameEvidence(badge: "Your pick").collapsedSummary.isEmpty)
+    }
+
+    @Test func badgeAloneHasNothingToUnfold() {
+        #expect(!CloseUpFrameEvidence(badge: "Your pick").hasDetails)
+        #expect(CloseUpFrameEvidence(explanation: ["Sharpest frame."]).hasDetails)
+    }
 }

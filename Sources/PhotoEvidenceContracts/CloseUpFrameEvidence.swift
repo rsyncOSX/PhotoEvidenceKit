@@ -90,14 +90,23 @@ public struct CloseUpFrameEvidence: Equatable, Sendable {
     public let provenanceHelp: String
     /// Short sentences explaining a recommendation; empty hides the block.
     public let explanation: [String]
+    /// Short text shown while the measurements are folded away, for example
+    /// "100% · #1 of 2". Nil shows the first measurement line instead.
+    public let summary: String?
+
+    /// Whether there is anything to unfold besides the badge.
+    public var hasDetails: Bool { !lines.isEmpty || provenance != nil || !explanation.isEmpty }
+    public var collapsedSummary: String { summary ?? lines.first?.displayText ?? "" }
 
     public init(badge: String? = nil, badgeTone: BadgeTone = .neutral, lines: [CloseUpEvidenceLine] = [],
-                provenance: String? = nil, provenanceHelp: String = "", explanation: [String] = []) {
+                provenance: String? = nil, provenanceHelp: String = "", explanation: [String] = [],
+                summary: String? = nil) {
         self.badge = badge
         self.badgeTone = badgeTone
         self.lines = lines
         self.provenance = provenance
         self.provenanceHelp = provenanceHelp
         self.explanation = explanation
+        self.summary = summary
     }
 }
